@@ -1,0 +1,21 @@
+header {
+  display: flex;
+  padding: 4px 0px;
+  justify-content: center;
+  /* background-color: white; */
+  margin-bottom: 12px;
+  /* box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.475); */
+}
+
+.logo {
+  font-size: 36px;
+  color: var(--accent-color-dark);
+  font-weight: 600;
+  font-family: Helvetica;
+}
+
+@media (width < 500px) {
+  .logo {
+    font-size: 24px;
+  }
+}
