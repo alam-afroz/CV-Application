@@ -1,9 +1,22 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
+// import { useState } from "react";
 import "./App.css";
 
-function App() {}
+// import Button from "./components/button";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Details from "./components/Details";
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Details></Details>
+      </main>
+
+      <Footer />
+    </>
+  );
+}
 
 export default App;
