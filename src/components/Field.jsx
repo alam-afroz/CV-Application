@@ -1,13 +1,40 @@
 import Form from "./Form";
 import Button from "./Button";
+import { useState } from "react";
+import "../styles/Field.css";
 
-export default function Fields({ fieldName, sendToMainArea }) {
-  function getPersonalInfo(values) {
+export default function Fields({
+  fieldName,
+  sendToMainArea,
+  title,
+  titleClassName,
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  function openField() {
+    setIsOpen(!isOpen);
+  }
+  function getValues(values) {
     sendToMainArea(values);
   }
-  return (
-    <>
-      <Form fieldName={fieldName} onSubmit={getPersonalInfo}></Form>
-    </>
-  );
+  if (!isOpen) {
+    return (
+      <div className="field-close">
+        <h2 className={fieldName}>Personal Details</h2>
+        <Button
+          text="Edit"
+          className="edit-btn"
+          handleClick={openField}
+        ></Button>
+      </div>
+    );
+  } else {
+    return (
+      <div className="field-open">
+        <h2 className={titleClassName}>{title}</h2>
+        <Button text="X" className="close-btn" handleClick={openField}></Button>
+        <Form fieldName={fieldName} onSubmit={getValues}></Form>
+      </div>
+    );
+  }
 }
