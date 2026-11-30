@@ -2,6 +2,7 @@ import { useState } from "react";
 import Field from "./Field";
 import CV from "./CV";
 import Button from "./Button";
+import "../styles/MainArea.css";
 
 export default function MainArea() {
   const [personalInfo, setPersonalInfo] = useState({
@@ -15,7 +16,7 @@ export default function MainArea() {
   });
 
   function sendToMainArea(value) {
-    setPersonalInfo({ ...personalInfo, name: value.name });
+    setPersonalInfo(value);
   }
 
   function printCV() {
@@ -23,12 +24,27 @@ export default function MainArea() {
   }
   return (
     <main>
-      <Field fieldName="personal-info" sendToMainArea={sendToMainArea}></Field>
+      <div className="field-area">
+        <Field
+          fieldName="personal-info"
+          sendToMainArea={sendToMainArea}
+          title="Personal Details"
+          titleClassName="personal-details"
+        ></Field>
+        <Field
+          fieldName="personal-info"
+          sendToMainArea={sendToMainArea}
+          title="Personal Details"
+          titleClassName="personal-details"
+        ></Field>
+      </div>
+
       <Button
         text="Download"
         className="download-btn"
         handleClick={printCV}
       ></Button>
+
       <CV personalInfo={personalInfo}></CV>
     </main>
   );
