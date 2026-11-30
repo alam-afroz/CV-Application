@@ -1,0 +1,26 @@
+.field-close {
+  background-color: var(--accent-color);
+
+  min-width: 80%;
+  padding: 16px;
+  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+}
+.field-close,
+.field-open {
+  color: #ffffff;
+}
+.field-open {
+  min-width: 80%;
+  padding: 0px 16px;
+  padding-bottom: 4px;
+  border-radius: 12px;
+  height: auto;
+  background-color: var(--accent-color);
+  display: grid;
+
+  justify-items: center;
+  align-items: center;
+}

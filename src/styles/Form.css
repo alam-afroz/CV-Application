@@ -1,0 +1,25 @@
+form {
+  background-color: white;
+  color: var(--accent-color-dark);
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+  border-radius: 8px;
+  animation: open 500ms ease-out both;
+  transform-origin: top;
+}
+
+.form-personal-info {
+  padding: 12px;
+}
+@keyframes open {
+  from {
+    transform: scaleY(0);
+    opacity: 0%;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 100%;
+  }
+}

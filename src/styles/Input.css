@@ -1,0 +1,11 @@
+input {
+  all: unset;
+  font-size: var(--caption-size);
+  outline: 3px solid var(--accent-color-dark);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+label {
+  font-weight: 600;
+}

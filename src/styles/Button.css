@@ -1,11 +1,12 @@
 .submit-btn {
   /* all: unset; */
-  height: 24px;
-  width: 10vw;
+  padding: 12px;
   background-color: var(--accent-color);
   color: #ffffff;
   border: none;
   border-radius: 4px;
+  font-size: var(--caption-size);
+  justify-self: center;
 }
 .download-btn {
   /* all: unset; */
@@ -25,7 +26,21 @@
   border: none;
   border-radius: 4px;
 }
-
+.close-btn {
+  padding: 0px 6px;
+  font-size: var(--text-size);
+  background-color: white;
+  color: red;
+  border: none;
+  border-radius: 4px;
+  text-align: center;
+}
 button {
   margin: 4px;
+  cursor: pointer;
+}
+.submit-btn:hover {
+  background: none;
+  outline: 3px solid var(--accent-color);
+  color: var(--accent-color);
 }
