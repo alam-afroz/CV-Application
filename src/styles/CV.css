@@ -18,12 +18,13 @@
   background-color: var(--accent-color);
   color: white;
   display: grid;
-  grid-template-rows: 10% 40% 40% 10%;
+  grid-template-rows: auto auto auto auto;
 }
 .personal-info-section {
   grid-row: 2/3;
   display: grid;
-  grid-template-rows: 35% 9% 9% 6% 9% 8% 8% 8% 8% 8%;
+
+  grid-template-rows: 25% 8% 5% 4% 8% 5% 5% 5% 5% 5%;
   align-items: center;
   justify-items: start;
   gap: 2px;
@@ -47,14 +48,16 @@
   align-self: start;
   color: rgb(255, 255, 255);
   font-size: 20px;
-  /* font-weight: 300; */
 }
-.contact {
-  grid-row: 5/6;
+.contact,
+.skills-in-cv {
   font-size: var(--sub-heading-size);
   justify-self: center;
   text-decoration: underline;
   align-self: start;
+}
+.contact {
+  grid-row: 5/6;
 }
 .phone {
   grid-row: 6/7;
@@ -87,9 +90,24 @@
 .address-img {
   height: 20px;
 }
-.right {
-  grid-column: 2/3;
-  background-color: #ffffff;
+
+.skills-section {
+  grid-row: 3/4;
+  display: grid;
+  grid-template-rows: 36px auto;
+}
+.skill {
+  grid-row: 1/2;
+}
+.skill-list {
+  grid-row: 2/3;
+  padding: 12px;
+}
+.skill-item {
+  font-size: var(--text-size);
+  justify-self: start;
+  margin-left: 24px;
+  margin-bottom: 4px;
 }
 
 @media print {
@@ -134,4 +152,21 @@
   .picture {
     height: 64px;
   }
+}
+
+.right {
+  grid-column: 2/3;
+  background-color: #ffffff;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+}
+.summary-section {
+  display: grid;
+  grid-template-rows: 10% auto;
+  padding: 32px;
+}
+.summary-in-cv {
+  font-size: var(--sub-heading-size);
+  color: var(--accent-color);
+  font-weight: 600;
 }

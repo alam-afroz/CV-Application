@@ -10,7 +10,8 @@ form {
   transform-origin: top;
 }
 
-.form-personal-info {
+.form-personal-info,
+.form-skills {
   padding: 12px;
 }
 @keyframes open {

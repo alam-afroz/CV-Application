@@ -43,15 +43,16 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             type="tel"
             label="Contact No.*"
             placeholder="989XXXX"
-            required={false}
+            required={true}
             id="phone"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.phone : undefined}
           />
           <Input
             type="email"
             label="email"
             placeholder="example@abc.com"
-            required={false}
+            required={true}
             id="email"
             handleChanges={handleChanges}
             value={prevInput ? prevInput.email : undefined}
@@ -60,9 +61,10 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             type="text"
             label="address"
             placeholder="JS Colony, Coding Town"
-            required={false}
+            required={true}
             id="address"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.address : undefined}
           />
           <Input
             type="url"
@@ -71,6 +73,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             required={false}
             id="github"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.github : undefined}
           />
           <Input
             type="url"
@@ -79,6 +82,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             required={false}
             id="linkedin"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.linkedin : undefined}
           />
           <Input
             type="text"
@@ -87,6 +91,107 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             required={false}
             id="occupation"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.occupation : undefined}
+          />
+
+          <Button text="Submit" className="submit-btn" type="submit"></Button>
+        </form>
+      </>
+    );
+  }
+  //skills
+  if (fieldName === "skills") {
+    const [values, setValues] = useState({
+      skill1: "",
+      skill2: "",
+      skill3: "",
+      skill4: "",
+    });
+
+    function handleChanges(e) {
+      if (prevInput != undefined) {
+        setValues({ ...prevInput, [e.target.name]: e.target.value });
+      } else {
+        setValues({ ...values, [e.target.name]: e.target.value });
+      }
+    }
+    // console.log(values);
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      onSubmit(values);
+    }
+    return (
+      <>
+        <form className="form-skills" onSubmit={handleSubmit}>
+          <Input
+            label="Skill 1"
+            placeholder="HTML & CSS"
+            required={false}
+            id="skill1"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.skill1 : undefined}
+          />
+          <Input
+            label="Skill 2"
+            placeholder="Vanilla Javascript"
+            required={false}
+            id="skill2"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.skill2 : undefined}
+          />
+          <Input
+            label="Skill 3"
+            placeholder="React"
+            required={false}
+            id="skill3"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.skill3 : undefined}
+          />
+          <Input
+            label="Skill 4"
+            placeholder="Node js"
+            required={false}
+            id="skill 4"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.skill4 : undefined}
+          />
+
+          <Button text="Submit" className="submit-btn" type="submit"></Button>
+        </form>
+      </>
+    );
+  }
+
+  if (fieldName === "summary") {
+    const [values, setValues] = useState({
+      summary: "",
+    });
+
+    function handleChanges(e) {
+      if (prevInput != undefined) {
+        setValues({ ...prevInput, [e.target.name]: e.target.value });
+        console.log(e);
+      } else {
+        setValues({ ...values, [e.target.name]: e.target.value });
+        console.log(e);
+      }
+    }
+    // console.log(values);
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      onSubmit(values);
+    }
+    return (
+      <>
+        <form className="form-skills" onSubmit={handleSubmit}>
+          <textarea
+            name="summary"
+            id="summary"
+            onChange={handleChanges}
+            defaultValue={values.summary}
+            rows={6}
           />
 
           <Button text="Submit" className="submit-btn" type="submit"></Button>
