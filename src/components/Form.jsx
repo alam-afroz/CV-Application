@@ -3,7 +3,7 @@ import Input from "./Input";
 import Button from "./Button";
 import "../styles/Form.css";
 
-export default function Form({ fieldName, onSubmit }) {
+export default function Form({ fieldName, onSubmit, prevInput }) {
   if (fieldName === "personal-info") {
     const [values, setValues] = useState({
       name: "",
@@ -14,12 +14,18 @@ export default function Form({ fieldName, onSubmit }) {
       github: "",
       occupation: "",
     });
+
     function handleChanges(e) {
-      setValues({ ...values, [e.target.name]: e.target.value });
+      if (prevInput != undefined) {
+        setValues({ ...prevInput, [e.target.name]: e.target.value });
+      } else {
+        setValues({ ...values, [e.target.name]: e.target.value });
+      }
     }
     // console.log(values);
     function handleSubmit(e) {
       e.preventDefault();
+
       onSubmit(values);
     }
     return (
@@ -31,12 +37,13 @@ export default function Form({ fieldName, onSubmit }) {
             required={true}
             id="name"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.name : undefined}
           />
           <Input
             type="tel"
             label="Contact No.*"
             placeholder="989XXXX"
-            required={true}
+            required={false}
             id="phone"
             handleChanges={handleChanges}
           />
@@ -44,15 +51,16 @@ export default function Form({ fieldName, onSubmit }) {
             type="email"
             label="email"
             placeholder="example@abc.com"
-            required={true}
+            required={false}
             id="email"
             handleChanges={handleChanges}
+            value={prevInput ? prevInput.email : undefined}
           />
           <Input
             type="text"
             label="address"
             placeholder="JS Colony, Coding Town"
-            required={true}
+            required={false}
             id="address"
             handleChanges={handleChanges}
           />

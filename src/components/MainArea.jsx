@@ -18,7 +18,7 @@ export default function MainArea() {
   function sendToMainArea(value) {
     setPersonalInfo(value);
   }
-
+  console.log(personalInfo);
   function printCV() {
     print();
   }

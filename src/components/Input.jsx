@@ -7,6 +7,7 @@ export default function Input({
   required,
   handleChanges,
   id,
+  value,
 }) {
   return (
     <>
@@ -18,6 +19,7 @@ export default function Input({
         placeholder={placeholder}
         required={required}
         onChange={handleChanges}
+        defaultValue={value}
       />
     </>
   );
