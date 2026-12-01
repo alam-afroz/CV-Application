@@ -114,3 +114,24 @@
     box-shadow: none;
   }
 }
+
+@media (width<=500px) {
+  .cv {
+    grid-row: 3/4;
+    width: 100%;
+    justify-self: center;
+    grid-column: 1/2;
+    height: 445px;
+    width: 315px;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    box-shadow: 2px 2px 8px black;
+    font-size: 12px;
+  }
+  .contact {
+    font-size: 16px;
+  }
+  .picture {
+    height: 64px;
+  }
+}

@@ -9,3 +9,10 @@ input {
 label {
   font-weight: 600;
 }
+
+label[for="name"],
+label[for="email"],
+label[for="phone"],
+label[for="address"] {
+  color: rgb(255, 0, 0);
+}

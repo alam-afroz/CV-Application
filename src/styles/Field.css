@@ -11,6 +11,7 @@
 .field-close,
 .field-open {
   color: #ffffff;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
 }
 .field-open {
   min-width: 80%;
