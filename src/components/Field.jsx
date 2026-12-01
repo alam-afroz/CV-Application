@@ -7,22 +7,40 @@ export default function Fields({
   fieldName,
   sendToMainArea,
   title,
+  optional,
   titleClassName,
+  isOpen,
+  onOpen,
 }) {
-  const [isOpen, setIsOpen] = useState(false);
   const [prevInput, setPrevInput] = useState(null);
 
   function openField() {
-    setIsOpen(!isOpen);
+    onOpen(fieldName);
+  }
+  function closeField() {
+    onOpen(null);
   }
   function getValues(values) {
     sendToMainArea(values);
     setPrevInput(values);
+    console.log(values);
   }
-  if (!isOpen) {
+  if (isOpen != fieldName) {
     return (
       <div className="field-close">
-        <h2 className={fieldName}>Personal Details</h2>
+        <h2 className={fieldName}>
+          {title}
+          <span
+            className="optional"
+            style={{
+              fontSize: "16px",
+              marginLeft: "4px",
+              opacity: "80%",
+            }}
+          >
+            {optional ? "(" + optional + ")" : ""}
+          </span>
+        </h2>
         <Button
           text="Edit"
           className="edit-btn"
@@ -34,7 +52,11 @@ export default function Fields({
     return (
       <div className="field-open">
         <h2 className={titleClassName}>{title}</h2>
-        <Button text="X" className="close-btn" handleClick={openField}></Button>
+        <Button
+          text="X"
+          className="close-btn"
+          handleClick={closeField}
+        ></Button>
         <Form
           fieldName={fieldName}
           onSubmit={getValues}
