@@ -13,12 +13,14 @@ export default function Fields({
   onOpen,
 }) {
   const [prevInput, setPrevInput] = useState(null);
+  // const [reEdit, setReEdit] = useState(false);
 
   function openField() {
     onOpen(fieldName);
   }
   function closeField() {
     onOpen(null);
+    // setReEdit(true);
   }
   function getValues(values) {
     sendToMainArea(values);
@@ -56,6 +58,7 @@ export default function Fields({
           text="X"
           className="close-btn"
           handleClick={closeField}
+          // reEdit={reEdit}
         ></Button>
         <Form
           fieldName={fieldName}

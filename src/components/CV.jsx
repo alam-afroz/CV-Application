@@ -86,6 +86,7 @@ export default function CV({ personalInfo, skills, summary, experience }) {
             </div>
 
             <p className="position">{experience.experience1.position}</p>
+            <p className="key-resp">Key Responsibility</p>
             <ul className="responsibility-list">
               <li className="responsibility-item-in-cv">
                 {experience.experience1.responsibility1}

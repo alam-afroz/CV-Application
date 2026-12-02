@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import Input from "./Input";
 import Button from "./Button";
 import "../styles/Form.css";
@@ -306,6 +307,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
       e.preventDefault();
 
       onSubmit(values);
+
       console.log(values.experience1.responsibility.responsibility2, "submit");
     }
     return (
@@ -314,7 +316,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             label="Position Title"
             placeholder="Project Manager"
-            required={true}
+            required={false}
             id="position"
             handleChanges={handleChanges}
             value={prevInput ? prevInput.experience1.position : undefined}
@@ -357,7 +359,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             type="date"
             label="Start Date"
-            required={true}
+            required={false}
             id="start"
             handleChanges={handleChanges}
             value={prevInput ? prevInput.experience1.start : undefined}
@@ -365,7 +367,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             type="date"
             label="End Date"
-            required={true}
+            required={false}
             id="end"
             disabled={values.experience1.current ? true : false}
             handleChanges={handleChanges}

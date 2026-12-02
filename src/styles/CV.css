@@ -158,20 +158,51 @@
   grid-column: 2/3;
   background-color: #ffffff;
   display: grid;
-  grid-template-rows: auto auto auto auto;
+  grid-auto-rows: max-content;
 }
 .summary-section {
   display: grid;
   grid-template-rows: 10% auto;
-  padding: 32px;
+  padding: 16px 32px;
 }
+
 .summary-in-cv,
 .experience-in-cv {
   font-size: var(--sub-heading-size);
   color: var(--accent-color);
   font-weight: 600;
 }
+.experience-section {
+  display: grid;
+  grid-template-rows: 32px 24px 28px 20px auto;
+  padding: 16px 32px;
+}
+.date-and-company {
+  display: flex;
+  justify-content: space-between;
+  overflow: nowrap;
+}
+.date {
+  color: var(--accent-color);
+  font-size: var(--caption-size);
+  align-self: center;
+}
+.company {
+  font-weight: 600;
+}
+.position {
+  font-size: 20px;
+  font-weight: 600;
+}
+.key-resp {
+  font-weight: 600;
+  font-size: var(--caption-size);
+  color: var(--accent-color);
+  align-self: end;
+}
 .responsibility-list {
   all: revert;
   list-style-type: square;
+  padding: 0px 32px;
+  margin: 0px;
 }
