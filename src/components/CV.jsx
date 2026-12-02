@@ -8,6 +8,7 @@ import addressImg from "../assets/home.svg";
 
 export default function CV({ personalInfo, skills, summary, experience }) {
   console.table(experience.experience1.responsibility);
+
   return (
     <>
       <div className="cv">
@@ -74,10 +75,29 @@ export default function CV({ personalInfo, skills, summary, experience }) {
           </div>
           <div className="experience-section">
             <p className="experience-in-cv">Experience</p>
-            <p className="company">{experience.experience1.company}</p>
-            <p className="company">
-              {experience.experience1.responsibility.responsibility2}
-            </p>
+            <div className="date-and-company">
+              <p className="date">
+                {experience.experience1.start}
+                {` - `}
+                {experience.experience1.end}
+              </p>
+
+              <p className="company">{experience.experience1.company}</p>
+            </div>
+
+            <p className="position">{experience.experience1.position}</p>
+            <ul className="responsibility-list">
+              <li className="responsibility-item-in-cv">
+                {experience.experience1.responsibility1}
+              </li>
+              {Object.values(experience.experience1.responsibility).map(
+                (resp, index) => (
+                  <li className="responsibility-item-in-cv" key={index + 2}>
+                    {resp}
+                  </li>
+                ),
+              )}
+            </ul>
           </div>
         </div>
       </div>

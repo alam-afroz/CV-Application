@@ -8,6 +8,7 @@ export default function Input({
   handleChanges,
   id,
   value,
+  disabled = false,
 }) {
   return (
     <>
@@ -20,6 +21,7 @@ export default function Input({
         required={required}
         onChange={handleChanges}
         defaultValue={value}
+        disabled={disabled}
       />
     </>
   );

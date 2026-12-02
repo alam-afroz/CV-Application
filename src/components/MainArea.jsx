@@ -54,11 +54,11 @@ export default function MainArea() {
   function sendExperienceToMainArea(experience) {
     setExperience(experience);
   }
-  console.log(experience, "main");
+  console.log(experience.experience1, "main");
   function handleOpen(fieldName) {
     setIsOpen(fieldName);
   }
-  console.log(personalInfo);
+
   function printCV() {
     print();
   }

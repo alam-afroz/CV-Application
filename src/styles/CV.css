@@ -165,8 +165,13 @@
   grid-template-rows: 10% auto;
   padding: 32px;
 }
-.summary-in-cv {
+.summary-in-cv,
+.experience-in-cv {
   font-size: var(--sub-heading-size);
   color: var(--accent-color);
   font-weight: 600;
+}
+.responsibility-list {
+  all: revert;
+  list-style-type: square;
 }

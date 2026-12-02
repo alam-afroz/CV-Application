@@ -5,7 +5,25 @@ input {
   padding: 2px 4px;
   border-radius: 4px;
 }
+.checkbox-container {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+input[type="checkbox"] {
+  all: revert;
 
+  transform: scale(1.5);
+  accent-color: var(--accent-color);
+  margin-top: 4px;
+}
+
+input:disabled {
+  opacity: 70%;
+  outline: 3px solid gray;
+}
 label {
   font-weight: 600;
 }

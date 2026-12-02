@@ -215,6 +215,29 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
       },
     });
 
+    const [checkbox, setCheckbox] = useState(false);
+    function markCurrent() {
+      setCheckbox(!checkbox);
+      if (checkbox === false) {
+        setValues((prev) => ({
+          ...prev,
+          experience1: {
+            ...prev.experience1,
+            end: "Current",
+            current: true,
+          },
+        }));
+      } else {
+        setValues((prev) => ({
+          ...prev,
+          experience1: {
+            ...prev.experience1,
+            end: "",
+            current: false,
+          },
+        }));
+      }
+    }
     function handleChanges(e) {
       if (prevInput != undefined) {
         setValues({
@@ -226,17 +249,32 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
         });
         console.log(e, "form");
       } else {
-        setValues({
+        setValues((values) => ({
           ...values,
           experience1: {
             ...values.experience1,
             [e.target.name]: e.target.value,
           },
-        });
+        }));
         console.log(e, "fo");
       }
     }
+    function addResponsibility() {
+      let num = Object.keys(values.experience1.responsibility).length;
+      setValues((prev) => ({
+        ...prev,
+        experience1: {
+          ...prev.experience1,
+          responsibility: {
+            ...prev.experience1.responsibility,
+            ["responsibility" + (num + 2)]: "",
+          },
+        },
+      }));
+      console.log("done", values.experience1.responsibility);
+    }
     function updateResponsibility(e) {
+      console.log("it worked", e.target.value);
       if (prevInput != undefined) {
         setValues({
           ...prevInput,
@@ -248,19 +286,18 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             },
           },
         });
-        console.log(e, "form");
+        console.log(values.experience1.responsibility.responsibility2, "form");
       } else {
-        setValues({
-          ...values,
+        setValues((prev) => ({
+          ...prev,
           experience1: {
-            ...values.experience1,
+            ...prev.experience1,
             responsibility: {
-              ...prevInput.experience1.responsibility,
-
+              ...prev.experience1.responsibility,
               [e.target.name]: e.target.value,
             },
           },
-        });
+        }));
         console.log(e, "fo");
       }
     }
@@ -269,6 +306,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
       e.preventDefault();
 
       onSubmit(values);
+      console.log(values.experience1.responsibility.responsibility2, "submit");
     }
     return (
       <>
@@ -304,6 +342,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
               (responsibility, index) => (
                 <span className="responsibility-item" key={index}>
                   <Input
+                    key={index + 2}
                     label={`Responsiblity ${index + 2}`}
                     placeholder="Planning, Scheduling, Execution..."
                     required={false}
@@ -315,11 +354,38 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
               ),
             )}
           </div>
-
+          <Input
+            type="date"
+            label="Start Date"
+            required={true}
+            id="start"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.experience1.start : undefined}
+          />
+          <Input
+            type="date"
+            label="End Date"
+            required={true}
+            id="end"
+            disabled={values.experience1.current ? true : false}
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.experience1.end : undefined}
+          />
+          <span className="checkbox-container">
+            <Input
+              type="checkbox"
+              label="Currently Joined"
+              required={false}
+              id="current"
+              handleChanges={markCurrent}
+              value={prevInput ? prevInput.experience1.current : undefined}
+            />
+          </span>
           <Button
             text="Add Responsibility"
             className="add-btn"
             type="button"
+            handleClick={addResponsibility}
           ></Button>
           <Button text="Submit" className="submit-btn" type="submit"></Button>
         </form>
