@@ -63,3 +63,13 @@ button {
   outline: 3px solid var(--accent-color);
   color: var(--accent-color);
 }
+.add-btn {
+  /* all: unset; */
+  justify-self: center;
+  font-size: 14px;
+  padding: 2px 4px;
+  background-color: #000000;
+  color: var(--accent-color-light);
+  border: 2px solid var(--accent-color-dark);
+  border-radius: 4px;
+}

@@ -11,7 +11,8 @@ form {
 }
 
 .form-personal-info,
-.form-skills {
+.form-skills,
+.form-experience {
   padding: 12px;
 }
 @keyframes open {
@@ -23,4 +24,17 @@ form {
     transform: scaleY(1);
     opacity: 100%;
   }
+}
+.responsibility {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.responsibility-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#responsibility1 {
+  display: flex;
 }

@@ -6,8 +6,8 @@ import githubImg from "../assets/github.svg";
 import linkedinImg from "../assets/linkedin.png";
 import addressImg from "../assets/home.svg";
 
-export default function CV({ personalInfo, skills, summary }) {
-  console.log(summary);
+export default function CV({ personalInfo, skills, summary, experience }) {
+  console.table(experience.experience1.responsibility);
   return (
     <>
       <div className="cv">
@@ -62,14 +62,23 @@ export default function CV({ personalInfo, skills, summary }) {
           </div>
         </div>
         <div className="right">
-          {summary.summary != "" ? (
-            <div className="summary-section">
-              <p className="summary-in-cv">Professional Summary</p>
-              <p className="summary-details" style={{ fontSize: "18px" }}>
-                {summary.summary}
-              </p>
-            </div>
-          ) : undefined}
+          <div className="summary-section">
+            {summary.summary != "" ? (
+              <div>
+                <p className="summary-in-cv">Professional Summary</p>
+                <p className="summary-details" style={{ fontSize: "18px" }}>
+                  {summary.summary}
+                </p>
+              </div>
+            ) : undefined}
+          </div>
+          <div className="experience-section">
+            <p className="experience-in-cv">Experience</p>
+            <p className="company">{experience.experience1.company}</p>
+            <p className="company">
+              {experience.experience1.responsibility.responsibility2}
+            </p>
+          </div>
         </div>
       </div>
     </>

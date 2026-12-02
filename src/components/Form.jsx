@@ -162,7 +162,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
       </>
     );
   }
-
+  //professional summary
   if (fieldName === "summary") {
     const [values, setValues] = useState({
       summary: "",
@@ -194,6 +194,133 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             rows={6}
           />
 
+          <Button text="Submit" className="submit-btn" type="submit"></Button>
+        </form>
+      </>
+    );
+  }
+  //experience
+  if (fieldName === "experience") {
+    const [values, setValues] = useState({
+      experience1: {
+        position: "",
+        company: "",
+        responsibility1: "",
+        responsibility: {
+          responsibility2: "",
+        },
+        join: null,
+        end: null,
+        current: null,
+      },
+    });
+
+    function handleChanges(e) {
+      if (prevInput != undefined) {
+        setValues({
+          ...prevInput,
+          experience1: {
+            ...prevInput.experience1,
+            [e.target.name]: e.target.value,
+          },
+        });
+        console.log(e, "form");
+      } else {
+        setValues({
+          ...values,
+          experience1: {
+            ...values.experience1,
+            [e.target.name]: e.target.value,
+          },
+        });
+        console.log(e, "fo");
+      }
+    }
+    function updateResponsibility(e) {
+      if (prevInput != undefined) {
+        setValues({
+          ...prevInput,
+          experience1: {
+            ...prevInput.experience1,
+            responsibility: {
+              ...prevInput.experience1.responsibility,
+              [e.target.name]: e.target.value,
+            },
+          },
+        });
+        console.log(e, "form");
+      } else {
+        setValues({
+          ...values,
+          experience1: {
+            ...values.experience1,
+            responsibility: {
+              ...prevInput.experience1.responsibility,
+
+              [e.target.name]: e.target.value,
+            },
+          },
+        });
+        console.log(e, "fo");
+      }
+    }
+    // console.log(values);
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      onSubmit(values);
+    }
+    return (
+      <>
+        <form className="form-experience" onSubmit={handleSubmit}>
+          <Input
+            label="Position Title"
+            placeholder="Project Manager"
+            required={true}
+            id="position"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.experience1.position : undefined}
+          />
+          <Input
+            label="Company Name"
+            placeholder="Null Enterprises"
+            required={false}
+            id="company"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.experience1.company : undefined}
+          />
+          <div className="responsibility">
+            <Input
+              label="Responsibility1"
+              placeholder="Planning, Scheduling, Execution..."
+              required={false}
+              id="responsibility1"
+              handleChanges={handleChanges}
+              value={
+                prevInput ? prevInput.experience1.responsibility1 : undefined
+              }
+            />
+            {Object.values(values.experience1.responsibility).map(
+              (responsibility, index) => (
+                <span className="responsibility-item" key={index}>
+                  <Input
+                    label={`Responsiblity ${index + 2}`}
+                    placeholder="Planning, Scheduling, Execution..."
+                    required={false}
+                    id={`responsibility${index + 2}`}
+                    handleChanges={updateResponsibility}
+                    value={responsibility}
+                  />
+                </span>
+              ),
+            )}
+          </div>
+
+          <Button
+            text="Add Responsibility"
+            className="add-btn"
+            type="button"
+          ></Button>
           <Button text="Submit" className="submit-btn" type="submit"></Button>
         </form>
       </>

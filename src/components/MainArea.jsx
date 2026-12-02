@@ -25,6 +25,20 @@ export default function MainArea() {
   const [summary, setSummary] = useState({
     summary: "",
   });
+
+  const [experience, setExperience] = useState({
+    experience1: {
+      position: "",
+      company: "",
+      responsibility1: "",
+      responsibility: {
+        responsibility2: "",
+      },
+      join: null,
+      end: null,
+      current: null,
+    },
+  });
   const [isOpen, setIsOpen] = useState(null);
 
   function sendToMainArea(value) {
@@ -37,6 +51,10 @@ export default function MainArea() {
     setSummary(summary);
     console.log(summary);
   }
+  function sendExperienceToMainArea(experience) {
+    setExperience(experience);
+  }
+  console.log(experience, "main");
   function handleOpen(fieldName) {
     setIsOpen(fieldName);
   }
@@ -75,6 +93,15 @@ export default function MainArea() {
           onOpen={handleOpen}
           isOpen={isOpen}
         ></Field>
+
+        <Field
+          fieldName="experience"
+          sendToMainArea={sendExperienceToMainArea}
+          title="Experience"
+          titleClassName="experience-details"
+          onOpen={handleOpen}
+          isOpen={isOpen}
+        ></Field>
       </div>
 
       <Button
@@ -83,7 +110,12 @@ export default function MainArea() {
         handleClick={printCV}
       ></Button>
 
-      <CV personalInfo={personalInfo} skills={skills} summary={summary}></CV>
+      <CV
+        personalInfo={personalInfo}
+        skills={skills}
+        summary={summary}
+        experience={experience}
+      ></CV>
     </main>
   );
 }
