@@ -50,7 +50,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           />
           <Input
             type="email"
-            label="email"
+            label="email*"
             placeholder="example@abc.com"
             required={true}
             id="email"
@@ -59,7 +59,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           />
           <Input
             type="text"
-            label="address"
+            label="address*"
             placeholder="JS Colony, Coding Town"
             required={true}
             id="address"
@@ -305,7 +305,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             label="Position Title"
             placeholder="Project Manager"
-            required={false}
+            required={true}
             id="position"
             handleChanges={handleChanges}
             value={prevInput ? prevInput.experience1.position : undefined}
@@ -313,7 +313,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             label="Company Name"
             placeholder="Null Enterprises"
-            required={false}
+            required={true}
             id="company"
             handleChanges={handleChanges}
             value={prevInput ? prevInput.experience1.company : undefined}
@@ -322,7 +322,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             <Input
               label="Responsibility1"
               placeholder="Planning, Scheduling, Execution..."
-              required={false}
+              required={true}
               id="responsibility1"
               handleChanges={handleChanges}
               value={
@@ -348,7 +348,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             type="date"
             label="Start Date"
-            required={false}
+            required={true}
             id="start"
             handleChanges={handleChanges}
             value={prevInput ? prevInput.experience1.start : undefined}
@@ -356,7 +356,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           <Input
             type="date"
             label="End Date"
-            required={false}
+            required={true}
             id="end"
             disabled={values.experience1.current ? true : false}
             handleChanges={handleChanges}

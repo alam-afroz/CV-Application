@@ -31,6 +31,10 @@ label {
 label[for="name"],
 label[for="email"],
 label[for="phone"],
-label[for="address"] {
+label[for="address"],
+label[for="position"],
+label[for="company"],
+label[for="responsibility1"],
+label[for="start"] {
   color: rgb(255, 0, 0);
 }

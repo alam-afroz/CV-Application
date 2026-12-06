@@ -139,6 +139,7 @@ export default function MainArea() {
           sendToMainArea={sendCertificateToMainArea}
           title="Certifications"
           titleClassName="certificate-details"
+          optional="optional"
           onOpen={handleOpen}
           isOpen={isOpen}
         ></Field>
@@ -147,6 +148,7 @@ export default function MainArea() {
           sendToMainArea={sendPictureToMainArea}
           title="Upload Picture"
           titleClassName="picture-details"
+          optional="optional"
           onOpen={handleOpen}
           isOpen={isOpen}
         ></Field>
