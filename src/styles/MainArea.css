@@ -20,29 +20,58 @@ main {
   justify-items: center;
   align-items: center;
 }
-@media (width<= 500px) {
+.prompt {
+  display: none;
+}
+
+@media (width <= 1000px) {
+  :root {
+    --heading-size: 24px;
+    --sub-heading-size: 18px;
+    --text-size: 16px;
+    --caption-size: 14px;
+  }
   main {
-    max-width: 100vw;
-    /* min-height: 870px; */
-    height: auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 40% 5% 55%;
-    /* justify-items: center; */
+    grid-template-rows: auto auto auto;
+    grid-template-columns: none;
+    justify-content: center;
+    gap: 16px;
+  }
+  .field-area,
+  .download-btn,
+  .cv {
+    grid-column: 1/2;
+  }
+  .field-close {
+    min-height: auto;
   }
   .field-area {
-    font-size: var(--text-size);
     grid-row: 1/2;
     display: grid;
-    width: 100%;
-    height: auto;
-    grid-auto-rows: min-content;
-    gap: 16px 0px;
-    justify-items: center;
-    align-items: center;
+
+    grid-auto-rows: auto;
   }
   .download-btn {
     grid-row: 2/3;
-    grid-column: 1/2;
+    margin-bottom: 8px;
+  }
+  .prompt {
+    display: block;
+  }
+  .cv {
+    grid-row: 3/4;
+    width: 90vw;
+    height: auto;
+  }
+  .picture {
+    height: 64px;
+  }
+}
+@media (1000px < width <= 1250px) {
+  .cv {
+    width: 600px;
+  }
+  .prompt {
+    display: flex;
   }
 }

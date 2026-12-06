@@ -14,7 +14,8 @@ form {
 .form-skills,
 .form-experience,
 .form-education,
-.form-certificate {
+.form-certificate,
+.form-picture {
   padding: 12px;
 }
 @keyframes open {
@@ -44,4 +45,9 @@ form {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+.add-btn:hover {
+  outline: 1px solid black;
+  background: none;
+  color: var(--accent-color-dark);
 }
