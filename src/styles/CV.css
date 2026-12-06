@@ -37,6 +37,7 @@
   justify-self: center;
   opacity: 80%;
   border-radius: 64px;
+  margin-bottom: 24px;
   outline: 3px solid white;
   box-shadow: 2px 2px 8px black;
 }
