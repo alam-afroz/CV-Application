@@ -10,6 +10,7 @@ This project is made to practice State and Props in React which serve as the fun
 
 ## How to use the CV Builder
 
+- Visit [Website](https://cv-builder-mini-project.vercel.app/)
 - Enter the informations in the provided Fields and click Enter to store them.
 - Every submitted entry is shown in the cv preview.
 - There are some optional fields and section and some mandatory fields and section.
