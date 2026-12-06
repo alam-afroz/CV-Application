@@ -17,7 +17,8 @@ export default function CV({
 }) {
   console.table(picture);
 
-  let objectUrl = URL.createObjectURL(picture);
+  let objectUrl;
+  objectUrl = picture ? URL.createObjectURL(picture) : undefined;
 
   return (
     <>
