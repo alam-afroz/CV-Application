@@ -39,6 +39,22 @@ export default function MainArea() {
       current: null,
     },
   });
+
+  const [education, setEducation] = useState({
+    school: "",
+    grade: "",
+    schoolYear: "",
+    university: "",
+    universityYear: "",
+    course: "",
+  });
+  const [certificate, setCertificate] = useState({
+    certificate1: "",
+    certificate: {
+      certificate2: "",
+    },
+  });
+  const [picture, setPicture] = useState(undefined);
   const [isOpen, setIsOpen] = useState(null);
 
   function sendToMainArea(value) {
@@ -49,12 +65,20 @@ export default function MainArea() {
   }
   function sendSummaryToMainArea(summary) {
     setSummary(summary);
-    console.log(summary);
   }
   function sendExperienceToMainArea(experience) {
     setExperience(experience);
   }
-  console.log(experience.experience1, "main");
+  function sendEducationToMainArea(education) {
+    setEducation(education);
+  }
+  function sendCertificateToMainArea(certificate) {
+    setCertificate(certificate);
+  }
+  function sendPictureToMainArea(picture) {
+    setPicture(picture);
+  }
+  console.log(picture, "main");
   function handleOpen(fieldName) {
     setIsOpen(fieldName);
   }
@@ -102,6 +126,30 @@ export default function MainArea() {
           onOpen={handleOpen}
           isOpen={isOpen}
         ></Field>
+        <Field
+          fieldName="education"
+          sendToMainArea={sendEducationToMainArea}
+          title="Education"
+          titleClassName="education-details"
+          onOpen={handleOpen}
+          isOpen={isOpen}
+        ></Field>
+        <Field
+          fieldName="certificate"
+          sendToMainArea={sendCertificateToMainArea}
+          title="Certifications"
+          titleClassName="certificate-details"
+          onOpen={handleOpen}
+          isOpen={isOpen}
+        ></Field>
+        <Field
+          fieldName="profile-picture"
+          sendToMainArea={sendPictureToMainArea}
+          title="Upload Picture"
+          titleClassName="picture-details"
+          onOpen={handleOpen}
+          isOpen={isOpen}
+        ></Field>
       </div>
 
       <Button
@@ -115,6 +163,9 @@ export default function MainArea() {
         skills={skills}
         summary={summary}
         experience={experience}
+        education={education}
+        certificate={certificate}
+        picture={picture}
       ></CV>
     </main>
   );

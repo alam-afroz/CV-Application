@@ -1,8 +1,10 @@
 .cv {
   grid-row: 2/3;
   grid-column: 2/3;
-  height: 842px;
-  width: 595px;
+  /* height: 842px; */
+  height: 1123px;
+  /* width: 595px;  */
+  width: 794px;
   display: grid;
   grid-template-columns: 40% 60%;
   box-shadow: 2px 2px 8px black;
@@ -34,6 +36,9 @@
   height: 128px;
   justify-self: center;
   opacity: 80%;
+  border-radius: 64px;
+  outline: 3px solid white;
+  box-shadow: 2px 2px 8px black;
 }
 .name {
   grid-row: 2/3;
@@ -167,7 +172,9 @@
 }
 
 .summary-in-cv,
-.experience-in-cv {
+.experience-in-cv,
+.education-in-cv,
+.certificate-in-cv {
   font-size: var(--sub-heading-size);
   color: var(--accent-color);
   font-weight: 600;
@@ -205,4 +212,40 @@
   list-style-type: square;
   padding: 0px 32px;
   margin: 0px;
+}
+.education-section {
+  padding: 16px 32px;
+}
+.school-section,
+.university-section {
+  margin-top: 8px;
+  display: flex;
+  gap: 32px;
+}
+.grade,
+.course {
+  font-weight: 600;
+  font-size: 20px;
+}
+.school,
+.university {
+  color: var(--accent-color);
+  font-size: var(--caption-size);
+}
+.certificate-section {
+  display: grid;
+  grid-auto-rows: auto;
+  padding: 16px 32px;
+}
+.certificate1 {
+  margin-top: 4px;
+  font-style: italic;
+}
+.certificate-list {
+  display: grid;
+  gap: 4px;
+}
+.certificate-item {
+  list-style-type: none;
+  font-style: italic;
 }

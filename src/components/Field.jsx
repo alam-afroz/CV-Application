@@ -58,7 +58,6 @@ export default function Fields({
           text="X"
           className="close-btn"
           handleClick={closeField}
-          // reEdit={reEdit}
         ></Button>
         <Form
           fieldName={fieldName}

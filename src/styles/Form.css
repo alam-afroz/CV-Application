@@ -12,7 +12,9 @@ form {
 
 .form-personal-info,
 .form-skills,
-.form-experience {
+.form-experience,
+.form-education,
+.form-certificate {
   padding: 12px;
 }
 @keyframes open {
@@ -37,4 +39,9 @@ form {
 }
 #responsibility1 {
   display: flex;
+}
+.certificate-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }

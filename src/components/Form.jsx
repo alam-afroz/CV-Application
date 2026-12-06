@@ -394,4 +394,220 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
       </>
     );
   }
+  // Education
+  if (fieldName === "education") {
+    const [values, setValues] = useState({
+      school: "",
+      grade: "",
+      schoolYear: "",
+      university: "",
+      universityYear: "",
+      course: "",
+    });
+
+    function handleChanges(e) {
+      if (prevInput != undefined) {
+        setValues({ ...prevInput, [e.target.name]: e.target.value });
+      } else {
+        setValues({ ...values, [e.target.name]: e.target.value });
+      }
+    }
+    // console.log(values);
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      onSubmit(values);
+    }
+    return (
+      <>
+        <form className="form-education" onSubmit={handleSubmit}>
+          <p>Please fill at least on of the education fields</p>
+          <Input
+            label="School"
+            placeholder="Local Variable School of Science & Tech"
+            required={false}
+            id="school"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.school : undefined}
+          />
+          <Input
+            label="Grade"
+            placeholder="Grade 12"
+            required={false}
+            id="grade"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.grade : undefined}
+          />
+          <Input
+            label="Year of Study"
+            placeholder="2021-2022"
+            required={false}
+            id="schoolYear"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.schoolYear : undefined}
+          />
+          <Input
+            label="University/ College"
+            placeholder="Props University of Technologia"
+            required={false}
+            id="university"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.university : undefined}
+          />
+          <Input
+            label="Course"
+            placeholder="Bachelor of Breathing"
+            required={false}
+            id="course"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.course : undefined}
+          />
+          <Input
+            label="Course Duration"
+            placeholder="2022-2025"
+            required={false}
+            id="universityYear"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.universityYear : undefined}
+          />
+
+          <Button text="Submit" className="submit-btn" type="submit"></Button>
+        </form>
+      </>
+    );
+  }
+  //certificate
+  if (fieldName === "certificate") {
+    const [values, setValues] = useState({
+      certificate1: "",
+      certificate: {
+        certificate2: "",
+      },
+    });
+
+    function handleChanges(e) {
+      if (prevInput != undefined) {
+        setValues({
+          ...prevInput,
+
+          [e.target.name]: e.target.value,
+        });
+        console.log(e, "form");
+      } else {
+        setValues((values) => ({
+          ...values,
+
+          [e.target.name]: e.target.value,
+        }));
+        console.log(e, "fo");
+      }
+    }
+    function addCertificate() {
+      let num = Object.keys(values.certificate).length;
+      setValues((prev) => ({
+        ...prev,
+
+        certificate: {
+          ...prev.certificate,
+          ["certificate" + (num + 2)]: "",
+        },
+      }));
+      console.log("done", values.certificate);
+    }
+    function updateCertificate(e) {
+      console.log("it worked", e.target.value);
+      if (prevInput != undefined) {
+        setValues({
+          ...prevInput,
+          certificate: {
+            ...prevInput.certificate,
+
+            [e.target.name]: e.target.value,
+          },
+        });
+        console.log(values.prevInput.certificate, "form");
+      } else {
+        setValues((prev) => ({
+          ...prev,
+          certificate: {
+            ...prev.certificate,
+
+            [e.target.name]: e.target.value,
+          },
+        }));
+        console.log(e, "fo");
+      }
+    }
+    // console.log(values);
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      onSubmit(values);
+
+      // console.log(values.experience1.responsibility.responsibility2, "submit");
+    }
+    return (
+      <>
+        <form className="form-certificate" onSubmit={handleSubmit}>
+          <Input
+            label="Certificate 1"
+            placeholder="AbC Certificate from XYZ platform"
+            required={false}
+            id="certificate1"
+            handleChanges={handleChanges}
+            value={prevInput ? prevInput.certificate1 : undefined}
+          />
+          <div className="certificate">
+            {Object.values(values.certificate).map((certificate, index) => (
+              <span className="certificate-items" key={index}>
+                <Input
+                  key={index + 2}
+                  label={`Certificate ${index + 2}`}
+                  placeholder="AI in Brainrot by Person from Platform"
+                  required={false}
+                  id={`certificate${index + 2}`}
+                  handleChanges={updateCertificate}
+                  value={certificate}
+                />
+              </span>
+            ))}
+          </div>
+
+          <Button
+            text="Add Certificate"
+            className="add-btn"
+            type="button"
+            handleClick={addCertificate}
+          ></Button>
+          <Button text="Submit" className="submit-btn" type="submit"></Button>
+        </form>
+      </>
+    );
+  }
+  if (fieldName === "profile-picture") {
+    const [profilePic, setProfilePic] = useState(undefined);
+    function handleChanges(e) {
+      setProfilePic(e.target.files[0]);
+    }
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      onSubmit(profilePic);
+    }
+    return (
+      <>
+        <form className="form-picture" onSubmit={handleSubmit}>
+          <label htmlFor="profile-pic"></label>
+          <input
+            type="file"
+            id="profile-pic"
+            name="profile-pic"
+            accept=".jpg, .png, .jpeg"
+            onChange={handleChanges}
+          />
+          <Button text="Submit" className="submit-btn" type="submit"></Button>
+        </form>
+      </>
+    );
+  }
 }

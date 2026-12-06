@@ -1,20 +1,34 @@
 import "../styles/CV.css";
-import picture from "../assets/profile_picture.svg";
+import profilePicture from "../assets/profile_picture.svg";
 import phoneImg from "../assets/phone.svg";
 import emailImg from "../assets/mail.svg";
 import githubImg from "../assets/github.svg";
 import linkedinImg from "../assets/linkedin.png";
 import addressImg from "../assets/home.svg";
 
-export default function CV({ personalInfo, skills, summary, experience }) {
-  console.table(experience.experience1.responsibility);
+export default function CV({
+  personalInfo,
+  skills,
+  summary,
+  experience,
+  education,
+  certificate,
+  picture,
+}) {
+  console.table(picture);
+
+  let objectUrl = URL.createObjectURL(picture);
 
   return (
     <>
       <div className="cv">
         <div className="left">
           <div className="personal-info-section">
-            <img src={picture} alt="profile" className="picture" />
+            <img
+              src={picture ? objectUrl : profilePicture}
+              alt="profile"
+              className="picture"
+            />
 
             <p className="name"> {personalInfo.name}</p>
             <p className="occupation">{personalInfo.occupation}</p>
@@ -97,6 +111,36 @@ export default function CV({ personalInfo, skills, summary, experience }) {
                     {resp}
                   </li>
                 ),
+              )}
+            </ul>
+          </div>
+          <div className="education-section">
+            <p className="education-in-cv">Education</p>
+            <div className="school-section">
+              <p className="school-year">{education.schoolYear}</p>
+              <div className="school-and-grade">
+                <p className="grade">{education.grade}</p>
+                <p className="school">{education.school}</p>
+              </div>
+            </div>
+            <div className="university-section">
+              <p className="university-year">{education.universityYear}</p>
+              <div className="university-and-course">
+                <p className="course">{education.course}</p>
+                <p className="university">{education.university}</p>
+              </div>
+            </div>
+          </div>
+          <div className="certificate-section">
+            <p className="certificate-in-cv">Certifications</p>
+            <ul className="certificate-list">
+              <p className="certificate1">{"1. " + certificate.certificate1}</p>
+              {Object.values(certificate.certificate).map((cert, index) =>
+                cert != "" ? (
+                  <li className="certificate-item" key={index}>
+                    {index + 2 + ". " + cert}
+                  </li>
+                ) : undefined,
               )}
             </ul>
           </div>
