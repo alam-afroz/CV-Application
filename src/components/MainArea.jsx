@@ -157,7 +157,20 @@ export default function MainArea() {
         className="download-btn"
         handleClick={printCV}
       ></Button>
+      <span
+        className="prompt"
+        style={{
+          gridRow: "2/3",
+          gridColumn: "1/2",
+          alignSelf: "end",
 
+          position: "relative",
+          top: "10px",
+          fontSize: "12px",
+        }}
+      >
+        (Downloadable page is different from preview)
+      </span>
       <CV
         personalInfo={personalInfo}
         skills={skills}
