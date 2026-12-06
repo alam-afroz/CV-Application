@@ -24,7 +24,7 @@ main {
   display: none;
 }
 
-@media (width <= 1000px) {
+@media screen and (width <= 1000px) {
   :root {
     --heading-size: 24px;
     --sub-heading-size: 18px;
@@ -67,7 +67,7 @@ main {
     height: 64px;
   }
 }
-@media (1000px < width <= 1250px) {
+@media screen and (1000px < width <= 1250px) {
   .cv {
     width: 600px;
   }
