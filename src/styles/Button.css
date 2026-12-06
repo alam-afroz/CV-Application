@@ -1,5 +1,4 @@
 .submit-btn {
-  /* all: unset; */
   padding: 12px;
   background-color: var(--accent-color);
   color: #ffffff;
@@ -24,7 +23,6 @@
   color: var(--accent-color-dark);
 }
 .edit-btn {
-  /* all: unset; */
   height: 24px;
   width: 12vw;
   background-color: #efefef;
@@ -64,7 +62,6 @@ button {
   color: var(--accent-color);
 }
 .add-btn {
-  /* all: unset; */
   justify-self: center;
   font-size: 14px;
   padding: 2px 4px;

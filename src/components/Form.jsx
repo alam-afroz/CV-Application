@@ -23,7 +23,6 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
         setValues({ ...values, [e.target.name]: e.target.value });
       }
     }
-    // console.log(values);
     function handleSubmit(e) {
       e.preventDefault();
 
@@ -116,7 +115,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
         setValues({ ...values, [e.target.name]: e.target.value });
       }
     }
-    // console.log(values);
+
     function handleSubmit(e) {
       e.preventDefault();
 
@@ -172,13 +171,11 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
     function handleChanges(e) {
       if (prevInput != undefined) {
         setValues({ ...prevInput, [e.target.name]: e.target.value });
-        console.log(e);
       } else {
         setValues({ ...values, [e.target.name]: e.target.value });
-        console.log(e);
       }
     }
-    // console.log(values);
+
     function handleSubmit(e) {
       e.preventDefault();
 
@@ -248,7 +245,6 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             [e.target.name]: e.target.value,
           },
         });
-        console.log(e, "form");
       } else {
         setValues((values) => ({
           ...values,
@@ -257,7 +253,6 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             [e.target.name]: e.target.value,
           },
         }));
-        console.log(e, "fo");
       }
     }
     function addResponsibility() {
@@ -272,10 +267,8 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           },
         },
       }));
-      console.log("done", values.experience1.responsibility);
     }
     function updateResponsibility(e) {
-      console.log("it worked", e.target.value);
       if (prevInput != undefined) {
         setValues({
           ...prevInput,
@@ -287,7 +280,6 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             },
           },
         });
-        console.log(values.experience1.responsibility.responsibility2, "form");
       } else {
         setValues((prev) => ({
           ...prev,
@@ -299,16 +291,13 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             },
           },
         }));
-        console.log(e, "fo");
       }
     }
-    // console.log(values);
+
     function handleSubmit(e) {
       e.preventDefault();
 
       onSubmit(values);
-
-      console.log(values.experience1.responsibility.responsibility2, "submit");
     }
     return (
       <>
@@ -412,7 +401,7 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
         setValues({ ...values, [e.target.name]: e.target.value });
       }
     }
-    // console.log(values);
+
     function handleSubmit(e) {
       e.preventDefault();
 
@@ -492,14 +481,12 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
 
           [e.target.name]: e.target.value,
         });
-        console.log(e, "form");
       } else {
         setValues((values) => ({
           ...values,
 
           [e.target.name]: e.target.value,
         }));
-        console.log(e, "fo");
       }
     }
     function addCertificate() {
@@ -512,10 +499,8 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
           ["certificate" + (num + 2)]: "",
         },
       }));
-      console.log("done", values.certificate);
     }
     function updateCertificate(e) {
-      console.log("it worked", e.target.value);
       if (prevInput != undefined) {
         setValues({
           ...prevInput,
@@ -525,7 +510,6 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             [e.target.name]: e.target.value,
           },
         });
-        console.log(values.prevInput.certificate, "form");
       } else {
         setValues((prev) => ({
           ...prev,
@@ -535,16 +519,13 @@ export default function Form({ fieldName, onSubmit, prevInput }) {
             [e.target.name]: e.target.value,
           },
         }));
-        console.log(e, "fo");
       }
     }
-    // console.log(values);
+
     function handleSubmit(e) {
       e.preventDefault();
 
       onSubmit(values);
-
-      // console.log(values.experience1.responsibility.responsibility2, "submit");
     }
     return (
       <>

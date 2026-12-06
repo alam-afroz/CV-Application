@@ -2,9 +2,7 @@ header {
   display: flex;
   padding: 4px 0px;
   justify-content: center;
-  /* background-color: white; */
   margin-bottom: 12px;
-  /* box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.475); */
 }
 
 .logo {

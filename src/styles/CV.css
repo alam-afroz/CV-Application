@@ -1,9 +1,9 @@
 .cv {
   grid-row: 2/3;
   grid-column: 2/3;
-  /* height: 842px; */
+
   height: 1123px;
-  /* width: 595px;  */
+
   width: 794px;
   display: grid;
   grid-template-columns: 40% 60%;

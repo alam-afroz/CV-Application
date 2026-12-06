@@ -78,7 +78,7 @@ export default function MainArea() {
   function sendPictureToMainArea(picture) {
     setPicture(picture);
   }
-  console.log(picture, "main");
+
   function handleOpen(fieldName) {
     setIsOpen(fieldName);
   }
